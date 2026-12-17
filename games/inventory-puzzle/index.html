@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#101a19">
+	<title>Oddments | Inventory Puzzle</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="styles/style.css">
+	<script src="scripts/game.js" defer></script>
+</head>
+<body>
+	<main class="game-shell">
+		<header class="topbar">
+			<a class="wordmark" href="#" aria-label="Oddments home"><span class="brand-mark" aria-hidden="true">O</span> ODDMENTS</a>
+			<div class="chapter-label"><span class="live-dot"></span> FIELD NOTES <span class="chapter-number">NO. 0641</span></div>
+			<button class="restart-button" id="restart-button" type="button" aria-label="Restart level" title="Restart level"><span aria-hidden="true">↻</span><span class="restart-label">RESTART</span></button>
+		</header>
+
+		<section class="game-layout" aria-label="Inventory puzzle game">
+			<aside class="side-panel">
+				<div class="eyebrow">A SMALL ADVENTURE</div>
+				<h1>Odd<br>ments<span class="title-period">.</span></h1>
+				<p class="intro-copy">The right thing, in the wrong place, might be exactly right.</p>
+
+				<div class="level-select" role="group" aria-label="Choose level">
+					<button class="level-tab is-active" id="level-one" type="button" aria-pressed="true"><span>01</span> THE PUMP ROOM</button>
+					<button class="level-tab" id="level-two" type="button" aria-pressed="false"><span>02</span> LIVE WIRE</button>
+				</div>
+
+				<section class="objective-block" aria-live="polite">
+					<div class="section-label">YOUR CURRENT TASK</div>
+					<p id="objective-text">Find something useful. Get the old pump moving.</p>
+				</section>
+
+				<section class="inventory-block">
+					<div class="section-heading"><span class="section-label">POCKETS</span><span class="item-count" id="item-count">00</span></div>
+					<div class="inventory-list" id="inventory-list" aria-label="Inventory">
+						<p class="empty-inventory">Nothing in here yet.</p>
+					</div>
+					<div class="inventory-hint" id="inventory-hint">Pick things up. Try them on the room.</div>
+				</section>
+
+				<div class="scoreboard">
+					<div><span class="section-label">SCORE</span><strong id="score-value">0000</strong></div>
+					<div><span class="section-label">TIME</span><strong id="timer-value">--:--</strong></div>
+				</div>
+			</aside>
+
+			<section class="play-area" aria-label="Game board">
+				<div class="stage-topline"><span id="room-name">THE PUMP ROOM</span><span class="stage-status"><i></i> EXPLORING</span></div>
+				<div class="canvas-frame">
+					<canvas id="game-canvas" width="960" height="560" aria-label="Top-down puzzle room. Use the arrow keys to move and E to interact."></canvas>
+					<div class="toast" id="toast" role="status" aria-live="polite"></div>
+					<div class="result-screen" id="result-screen" hidden>
+						<span class="result-kicker" id="result-kicker">NICE WORK</span>
+						<h2 id="result-title">Something clicked.</h2>
+						<p id="result-copy">The door is open. The next room is waiting.</p>
+						<button id="result-button" type="button">NEXT ROOM <span aria-hidden="true">→</span></button>
+					</div>
+				</div>
+				<footer class="stage-footer">
+					<div class="controls-copy"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVE</span><kbd>E</kbd><span>USE / PICK UP</span></div>
+					<div class="interaction-prompt" id="interaction-prompt">Wander around. Something will catch your eye.</div>
+				</footer>
+				<div class="touch-controls" aria-label="Touch controls">
+					<div class="dpad">
+						<button type="button" data-direction="up" aria-label="Move up">▲</button>
+						<button type="button" data-direction="left" aria-label="Move left">◀</button>
+						<button type="button" data-direction="down" aria-label="Move down">▼</button>
+						<button type="button" data-direction="right" aria-label="Move right">▶</button>
+					</div>
+					<button class="touch-use" id="touch-use" type="button">USE</button>
+				</div>
+			</section>
+		</section>
+		<footer class="page-footer"><span>AN EXERCISE IN THINKING SIDEWAYS</span><span>TAKE YOUR TIME <span class="footer-spark">✳</span></span></footer>
+	</main>
+</body>
+</html>
